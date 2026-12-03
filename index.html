@@ -762,7 +762,7 @@ const ui={tab:'partidos',liveId:null,openTeam:null,lb:'mvp',lbg:'F',sheet:null,a
 
 /* quién puede hacer qué */
 const VIEW_OK=new Set(['tab','seg','close-sheet','dlg','login','gate-close','gate-keeper','gate-admin','gate-back','key','key-del','gate-forgot','gate-keeper-go','open-live','close-live','match-menu','toggle-done','copy-link','logout','toggle-team']);
-const KEEPER_OK=new Set(['score','pick-goal','back-goal','pick-assist','quick-add-toggle','quick-add','edit-event','save-event','del-event','undo','finish','reopen','toggle-clock','dur','reset-clock','edit-clock','save-clock','add-event-manual','start-sheet','start-scheduled','add-player','edit-player','save-player','pick-g','toggle-g','fill-slots','bulk-sheet','bulk-add','export']);
+const KEEPER_OK=new Set(['score','pick-goal','back-goal','pick-assist','back-assist','pick-val','quick-add-toggle','quick-add','edit-event','save-event','del-event','undo','finish','reopen','toggle-clock','dur','reset-clock','edit-clock','save-clock','add-event-manual','start-sheet','start-scheduled','add-player','edit-player','save-player','pick-g','toggle-g','fill-slots','bulk-sheet','bulk-add','export']);
 
 const T=()=>S.tournaments.find(t=>t.id===S.activeId)||null;
 const team=(t,id)=>t&&id?t.teams.find(x=>x.id===id):null;
@@ -1354,7 +1354,6 @@ function scoreSheet(){
   }else if(s.step==='value'){
     h+=`<h3>¿Cuánto <span class="hl">vale?</span></h3><p class="sub">Gol de <b>${esc(s.goal?pname(t,s.goal):'sin registrar')}</b>${s.assist?' · asist. <b>'+esc(pname(t,s.assist))+'</b>':''} · paso 3 de 3</p>
     <div class="vals"><button class="chip val x1" data-action="pick-val" data-v="1"><b>x1</b><small>Punto normal</small></button><button class="chip val" data-action="pick-val" data-v="2"><b>x2</b><small>Layout y especiales</small></button></div>
-    <button class="chip center ghosty" style="width:100%;margin-top:10px" data-action="pick-val" data-v="3">x3</button>
     <div class="chips" style="margin-top:10px"><button class="chip ghosty center" data-action="back-assist">${ic.back} Cambiar asistencia</button></div>`;
   }else{
     h+=`<h3>¿Quién <span class="hl">asistió?</span></h3><p class="sub">Gol de <b>${esc(s.goal?pname(t,s.goal):'sin registrar')}</b> · paso 2 de ${ev?2:3}: asistencia</p>`;
@@ -1364,7 +1363,7 @@ function scoreSheet(){
   }
   if(s.quick)h+=`<div class="glass" style="border-radius:16px;padding:12px;margin-top:12px"><label class="lbl" style="margin-top:0">Agregar a ${esc(tm.name)}</label><div class="addrow"><input class="field" id="qaName" placeholder="Nombre" maxlength="40"><button class="g F" style="width:48px;height:48px;border-radius:14px" data-action="quick-add" data-g="F">+F</button><button class="g M" style="width:48px;height:48px;border-radius:14px" data-action="quick-add" data-g="M">+M</button></div></div>`;
   if(ev){
-    h+=`<label class="lbl">Valor del punto</label>${seg('evval',[['1','x1'],['2','x2'],['3','x3']],String(s.v||1))}`;
+    h+=`<label class="lbl">Valor del punto</label>${seg('evval',[['1','x1'],['2','x2']],String(s.v||1))}`;
     h+=`<label class="lbl">Minuto del partido (mm:ss)</label><input class="field" id="evTime" value="${fmt(ev.at)}" inputmode="numeric">`;
     h+=`<div class="sheet-foot"><button class="btn danger" data-action="del-event">${ic.trash}</button><button class="btn primary" style="flex:3" data-action="save-event">${ic.check} Guardar jugada</button></div>`;
   }
